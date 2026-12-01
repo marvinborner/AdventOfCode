@@ -1,0 +1,22 @@
+use #root::data::Map;
+
+pub fn main(&io: &IO) {
+  let counts = Map::empty[N32, N32]
+  while io.read_line() is Some(line) {
+    let &count = counts.at_or_insert(N32::parse(line).assume(), 0)
+    count += 1
+  }
+
+  let by_count = counts
+    .iter()
+    .map(fn* ((number, count): (N32, N32)) { (count, number) })
+    .collect[List]()
+  by_count.sort()
+
+  io.println("{product(by_count.reversed())}")
+  io.println("{product(by_count)}")
+}
+
+fn product(list: List[(N32, N32)]) -> N32 {
+  list.iter().take(3).fold(1, fn* (acc: N32, (_, number): (N32, N32)) { acc * number })
+}
