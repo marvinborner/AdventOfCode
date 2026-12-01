@@ -1,0 +1,33 @@
+import io/error
+import io/filesystem
+import scanner
+import map
+
+def counter { numbers: => Unit / emit[Int] } = {
+  var counted = empty(box compareInt)
+  for { numbers() } { number =>
+    val count = counted.getOrElse(number) { 0 }
+    counted = counted.put(number, count + 1)
+  }
+  counted
+}
+
+def main() = {
+  with on[IOError].panic
+  with readFile("input")
+  with decodeUTF8
+  with peeking[Char]
+
+  val counted = counter {
+    with exhaustively
+    do emit(readInteger())
+    skipWhitespace()
+  }
+
+  val byCount = counted.toList
+    .sortBy { (a, b) => a.second <= b.second }
+    .map { entry => entry.first }
+
+  println(product { byCount.reverse.take(3).each })
+  println(product { byCount.take(3).each })
+}
