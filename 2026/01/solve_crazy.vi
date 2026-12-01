@@ -1,0 +1,42 @@
+use #root::data::Map
+
+pub fn main(&io: &IO) {
+  let counts = Map::empty[N32, N32]
+  while io.read_line() is Some(line) {
+    let &count = counts.at_or_insert(N32::parse(line).assume(), 0)
+    count += 1
+  }
+
+  io.println("{product(&counts, true)}")
+  io.println("{product(&counts, false)}")
+}
+
+fn product(&counts: &Map[N32, N32], order: Bool) -> N32 {
+  let (first, second, third) = (None(), None(), None());
+  let ~first_best;
+  let ~second_best;
+
+  for &(number, count) in counts.iter_ref() {
+    let entry = (count, number);
+    compare(&first, entry, order);
+    if entry != ~first_best {
+      compare(&second, entry, order);
+      if entry != ~second_best {
+        compare(&third, entry, order);
+      }
+    }
+  }
+
+  let (a, b, c) = (first.assume(), second.assume(), third.assume());
+  ~first_best = a;
+  ~second_best = b;
+
+  let ((_, a), (_, b), (_, c)) = (a, b, c);
+  a * b * c
+}
+
+fn compare(&best: &Option[(N32, N32)], entry: (N32, N32), order: Bool) {
+  if best is Some(current) impl (entry > current) == order {
+    best = Some(entry)
+  }
+}
