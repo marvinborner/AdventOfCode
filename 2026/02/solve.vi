@@ -1,0 +1,24 @@
+pub fn main(&io: &IO) {
+  let String(chars) = io.read_line().assume().trim()
+
+  let part1 = 0
+  let part2 = 0
+  let offset = 0
+
+  for char in chars {
+    let step = when {
+      char == 'r' { 0 }
+      char == 'o' { 1 }
+      char == 'y' { 2 }
+      char == 'g' { 3 }
+      char == 'b' { 4 }
+      _ { 5 }
+    }
+    part1 += (step + 5 - part1 % 6) % 6 + 1
+    part2 += 6
+    offset = offset.max(step)
+  }
+
+  io.println("{part1}")
+  io.println("{part2 - offset}")
+}
