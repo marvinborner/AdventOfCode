@@ -1,0 +1,33 @@
+import exception
+import io/error
+import io/filesystem
+import scanner
+
+val waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
+val count = waypoints.size
+
+def main() = {
+  with on[IOError].panic
+  with on[MissingValue].panic
+  with readFile("input")
+  with decodeUTF8
+  with peeking[Char]
+
+  var part1 = 0
+  var part2 = 0
+  var part2offset = 0
+
+  loop {
+    skipWhitespace()
+    val instruction = do next()
+    val step = waypoints.indexOf(instruction) { (s1, s2) => s1 == s2 }.value
+
+    val difference = mod(step - mod(part1, count), count)
+    part1 += if (difference == 0) count else difference
+    part2 += count
+    part2offset = max(part2offset, mod(step, count))
+  }
+
+  println(part1)
+  println(part2 - part2offset)
+}
