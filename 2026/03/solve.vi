@@ -1,0 +1,31 @@
+use #root::data::Set;
+
+pub fn main(&io: &IO) {
+  let trees = Set::empty[(I32, I32)]
+  let part1 = 0
+  let part2 = 0
+  let y = +0
+  while io.read_line() is Some(String(chars)) {
+    let x = +0
+    for char in chars {
+      if char == '#' {
+        for (y2, x2) in trees {
+          let xd = x2 - x
+          let yd = y - y2
+          if xd < +0 and trees.has(&(y + xd, x + yd)) and trees.has(&(y2 + xd, x2 + yd)) {
+            if y2 == y {
+              part1 += 1
+            }
+            part2 += 1
+          }
+        }
+        trees.insert((y, x))
+      }
+      x += +1
+    }
+    y += +1
+  }
+
+  io.println("{part1}")
+  io.println("{part2}")
+}

@@ -22,7 +22,7 @@ def main() = {
     val instruction = do next()
     val step = waypoints.indexOf(instruction) { (s1, s2) => s1 == s2 }.value
 
-    val difference = mod(step - mod(part1, count), count)
+    val difference = mod(step - part1, count)
     part1 += if (difference == 0) count else difference
     part2 += count
     part2offset = max(part2offset, mod(step, count))

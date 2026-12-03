@@ -1,0 +1,48 @@
+import io/error
+import io/filesystem
+import scanner
+import set
+
+def compare(a: (Int, Int), b: (Int, Int)) =
+  compareInt(a.first, b.first) match {
+    case Equal() => compareInt(a.second, b.second)
+    case ordering => ordering
+  }
+
+def main() = {
+  with on[IOError].panic
+  with readFile("input")
+  with decodeUTF8
+  with peeking[Char]
+
+  var trees: Set[(Int, Int)] = empty()
+  var y = 0
+  var x = 0
+
+  loop {
+    do next() match {
+      case '\n' =>
+        y = y + 1
+        x = -1
+      case '#' => trees = trees.insert((y, x))
+      case _ => ()
+    }
+    x = x + 1
+  }
+
+  var part1 = 0.0
+  var part2 = 0.0
+  trees.foreach { case (y1, x1) =>
+    trees.foreach { case (y2, x2) =>
+      val xd = x2 - x1
+      val yd = y1 - y2
+      if ((xd != 0 || yd != 0) && trees.contains((y1 + xd, x1 + yd)) && trees.contains((y2 + xd, x2 + yd))) {
+        if (y1 == y2) part1 += 0.5
+        part2 += 0.25 // every square is found 4 times
+      }
+    }
+  }
+
+  println(part1)
+  println(part2)
+}
