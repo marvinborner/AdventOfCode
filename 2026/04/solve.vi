@@ -1,0 +1,30 @@
+pub fn main(&io: &IO) {
+  let part1 = 0
+  let barcode = []
+  while io.read_line() is Some(String(chars)) {
+    part1 += bruteforce(chars)
+    barcode ++= chars
+  }
+
+  io.println("{part1}")
+  io.println("{bruteforce(barcode)}")
+}
+
+fn bruteforce(barcode: List[Char]) -> N32 {
+  let (instructions, rest) = barcode.split_at(1)
+  while !valid(instructions, &rest) {
+    instructions.push_back(rest.pop_front().assume())
+  }
+  instructions.len()
+}
+
+fn valid(instructions: List[Char], &rest: &List[Char]) -> Bool {
+  for &char in &rest {
+    let slot = instructions.pop_front().assume()
+    if slot != '?' and char != '?' and slot != char {
+      return false
+    }
+    instructions.push_back(if char == '?' { slot } else { char })
+  }
+  true
+}
