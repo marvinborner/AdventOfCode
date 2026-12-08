@@ -1,0 +1,31 @@
+fn origin(seed_length: N64, index: N64) -> N32 {
+  while index >= seed_length {
+    let k = index - seed_length
+    let block = ((1.0[F64] + ((k * 8 + 1) as F64).sqrt()) / 2.0[F64]) as N64
+	let block_offset = (k - block * (block - 1) / 2)
+    index = block * 2 - 2 - block_offset
+  }
+  index as N32
+}
+
+fn password_at(&seed: &List[Char], start: N64, length: N32) -> String {
+  let chars = []
+  for i in 0..length {
+    chars.push_back(seed.get(origin(seed.len() as N64, start - 1 + i)).assume())
+  }
+  String(chars)
+}
+
+fn read_config(&io: &IO) -> String {
+  let (_, config) = io.read_line().assume().split_once(": ")
+  config.assume()
+}
+
+pub fn main(&io: &IO) {
+  let String(seed) = read_config(&io)
+  let start = N64::parse(read_config(&io)).assume()
+  let length = N32::parse(read_config(&io)).assume()
+
+  io.println(password_at(&seed, start, length))
+  io.println(password_at(&seed, start + 100000000000000[N64], length))
+}
